@@ -1,0 +1,13 @@
+<odoo>
+  <record id="view_insea_family_event_tree" model="ir.ui.view">
+    <field name="name">insea.family.event.tree</field>
+    <field name="model">insea.family.event</field>
+    <field name="arch" type="xml"><tree string="Événements familiaux"><field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="min_days"/><field name="max_days"/><field name="leave_type_id"/><field name="active"/></tree></field>
+  </record>
+  <record id="view_insea_family_event_form" model="ir.ui.view">
+    <field name="name">insea.family.event.form</field>
+    <field name="model">insea.family.event</field>
+    <field name="arch" type="xml"><form string="Événement familial"><sheet><group><field name="name"/><field name="code"/><field name="min_days"/><field name="max_days"/><field name="leave_type_id"/><field name="sequence"/><field name="active"/></group></sheet></form></field>
+  </record>
+  <record id="action_insea_family_event" model="ir.actions.act_window"><field name="name">Événements familiaux</field><field name="res_model">insea.family.event</field><field name="view_mode">tree,form</field></record>
+</odoo>

@@ -1,0 +1,6 @@
+<odoo>
+  <record id="view_employee_form_lambda_balance" model="ir.ui.view">
+    <field name="name">hr.employee.form.lambda.balance</field><field name="model">hr.employee</field><field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/notebook" position="inside"><page string="Absences Lambda" name="lambda_absences" groups="hr.group_hr_user"><group><field name="insea_hire_date"/><field name="insea_accrued_days"/><field name="insea_taken_days"/><field name="insea_reserved_days"/><field name="insea_leave_balance"/><field name="insea_request_ids" readonly="1"><tree><field name="name"/><field name="leave_type_id"/><field name="date_from"/><field name="date_to"/><field name="state"/></tree></field></group></page></xpath></field>
+  </record>
+</odoo>

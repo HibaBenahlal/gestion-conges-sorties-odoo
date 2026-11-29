@@ -1,0 +1,43 @@
+<odoo>
+  <!-- Comptes de démonstration : identifiants réservés aux bases locales de test. -->
+  <record id="demo_manager_user" model="res.users">
+    <field name="name">Youssef Manager (démo)</field>
+    <field name="login">manager.demo</field>
+    <field name="password">demo123</field>
+    <field name="groups_id" eval="[(6, 0, [ref('insea_hr_leave_custom.group_insea_manager')])]"/>
+  </record>
+
+  <record id="demo_employee_user" model="res.users">
+    <field name="name">Salma Employée (démo)</field>
+    <field name="login">employe.demo</field>
+    <field name="password">demo123</field>
+    <field name="groups_id" eval="[(6, 0, [ref('insea_hr_leave_custom.group_insea_employee')])]"/>
+  </record>
+
+  <record id="demo_hr_user" model="res.users">
+    <field name="name">Nadia RH (démo)</field>
+    <field name="login">rh.demo</field>
+    <field name="password">demo123</field>
+    <field name="groups_id" eval="[(6, 0, [ref('insea_hr_leave_custom.group_insea_hr')])]"/>
+  </record>
+
+  <!-- Créer d'abord l'employé manager, puis rattacher son équipe. -->
+  <record id="demo_manager_employee" model="hr.employee">
+    <field name="name">Youssef Manager (démo)</field>
+    <field name="user_id" ref="demo_manager_user"/>
+    <field name="insea_hire_date">2020-01-15</field>
+  </record>
+
+  <record id="demo_team_employee" model="hr.employee">
+    <field name="name">Salma Employée (démo)</field>
+    <field name="user_id" ref="demo_employee_user"/>
+    <field name="parent_id" ref="demo_manager_employee"/>
+    <field name="insea_hire_date">2024-11-06</field>
+  </record>
+
+  <record id="demo_hr_employee" model="hr.employee">
+    <field name="name">Nadia RH (démo)</field>
+    <field name="user_id" ref="demo_hr_user"/>
+    <field name="insea_hire_date">2019-06-01</field>
+  </record>
+</odoo>

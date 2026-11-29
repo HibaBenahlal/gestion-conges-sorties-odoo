@@ -1,0 +1,21 @@
+<odoo>
+  <record id="module_category_lambda_hr" model="ir.module.category">
+    <field name="name">Gestion des absences Lambda</field>
+    <field name="sequence">35</field>
+  </record>
+  <record id="group_insea_employee" model="res.groups">
+    <field name="name">Employé - Demandes Lambda</field>
+    <field name="category_id" ref="module_category_lambda_hr"/>
+    <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
+  <record id="group_insea_manager" model="res.groups">
+    <field name="name">Manager - Validation N+1 Lambda</field>
+    <field name="category_id" ref="module_category_lambda_hr"/>
+    <field name="implied_ids" eval="[(4, ref('group_insea_employee'))]"/>
+  </record>
+  <record id="group_insea_hr" model="res.groups">
+    <field name="name">Responsable RH - Gestion Lambda</field>
+    <field name="category_id" ref="module_category_lambda_hr"/>
+    <field name="implied_ids" eval="[(4, ref('group_insea_manager')), (4, ref('hr.group_hr_user'))]"/>
+  </record>
+</odoo>

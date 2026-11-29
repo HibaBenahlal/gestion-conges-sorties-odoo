@@ -1,0 +1,5 @@
+<odoo>
+  <record id="family_event_marriage" model="insea.family.event"><field name="name">Mariage</field><field name="code">marriage</field><field name="min_days">4</field><field name="max_days">4</field><field name="leave_type_id" ref="leave_type_family"/></record>
+  <record id="family_event_birth" model="insea.family.event"><field name="name">Naissance</field><field name="code">birth</field><field name="min_days">3</field><field name="max_days">3</field><field name="leave_type_id" ref="leave_type_family"/></record>
+  <record id="family_event_death" model="insea.family.event"><field name="name">Décès</field><field name="code">death</field><field name="min_days">2</field><field name="max_days">3</field><field name="leave_type_id" ref="leave_type_family"/></record>
+</odoo>

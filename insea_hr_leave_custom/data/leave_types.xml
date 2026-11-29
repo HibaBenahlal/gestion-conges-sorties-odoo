@@ -1,0 +1,36 @@
+<odoo>
+  <record id="leave_type_exit" model="hr.leave.type">
+    <field name="name">Autorisation de sortie</field>
+    <field name="insea_category">exit_permission</field>
+    <field name="requires_allocation">no</field>
+    <field name="request_unit">hour</field>
+    <field name="insea_requires_hr_approval" eval="False"/>
+    <field name="insea_requires_justification" eval="False"/>
+  </record>
+  <record id="leave_type_annual" model="hr.leave.type">
+    <field name="name">Congé payé annuel Lambda</field>
+    <field name="insea_category">paid_leave</field>
+    <field name="requires_allocation">no</field>
+    <field name="request_unit">day</field>
+    <field name="insea_requires_hr_approval" eval="True"/>
+    <field name="insea_deducts_balance" eval="True"/>
+  </record>
+  <record id="leave_type_family" model="hr.leave.type">
+    <field name="name">Congé exceptionnel familial Lambda</field>
+    <field name="insea_category">family_event</field>
+    <field name="requires_allocation">no</field>
+    <field name="request_unit">day</field>
+    <field name="support_document" eval="True"/>
+    <field name="insea_requires_hr_approval" eval="True"/>
+    <field name="insea_requires_justification" eval="True"/>
+  </record>
+  <record id="leave_type_sick" model="hr.leave.type">
+    <field name="name">Congé maladie ordinaire Lambda</field>
+    <field name="insea_category">sick_leave</field>
+    <field name="requires_allocation">no</field>
+    <field name="request_unit">day</field>
+    <field name="support_document" eval="True"/>
+    <field name="insea_requires_hr_approval" eval="False"/>
+    <field name="insea_requires_justification" eval="True"/>
+  </record>
+</odoo>

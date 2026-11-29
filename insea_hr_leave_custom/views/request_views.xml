@@ -1,0 +1,60 @@
+<odoo>
+  <record id="view_absence_request_list" model="ir.ui.view">
+    <field name="name">insea.leave.request.list</field>
+    <field name="model">insea.leave.request</field>
+    <field name="arch" type="xml"><tree string="Demandes d'absence" decoration-success="state == 'approved'" decoration-danger="state == 'refused'" decoration-warning="state in ('submitted','hr_approval')">
+      <field name="name"/><field name="employee_id"/><field name="leave_type_id"/><field name="date_from"/><field name="date_to"/><field name="duration_days"/><field name="duration_hours"/><field name="state" widget="badge"/>
+    </tree></field>
+  </record>
+  <record id="view_absence_request_form" model="ir.ui.view">
+    <field name="name">insea.leave.request.form</field><field name="model">insea.leave.request</field>
+    <field name="arch" type="xml"><form string="Demande d'absence">
+      <header>
+        <button name="action_submit" type="object" string="Soumettre" class="oe_highlight" invisible="state != 'draft'" groups="insea_hr_leave_custom.group_insea_employee"/>
+        <button name="action_manager_approve" type="object" string="Approuver (manager)" class="oe_highlight" invisible="not can_current_user_approve or state != 'submitted'" groups="insea_hr_leave_custom.group_insea_manager"/>
+        <button name="action_hr_approve" type="object" string="Valider (RH)" class="oe_highlight" invisible="not can_current_user_approve or state != 'hr_approval'" groups="insea_hr_leave_custom.group_insea_hr"/>
+        <button name="action_open_refuse_wizard" type="object" string="Refuser" invisible="state not in ('submitted','hr_approval')" groups="insea_hr_leave_custom.group_insea_manager,insea_hr_leave_custom.group_insea_hr"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,hr_approval,approved,refused"/>
+      </header>
+      <sheet>
+        <field name="can_current_user_approve" invisible="1"/>
+        <div class="oe_title"><h1><field name="name"/></h1></div>
+        <group>
+          <group string="Demande"><field name="employee_id" readonly="state != 'draft'"/><field name="user_id"/><field name="manager_id"/><field name="department_id"/><field name="company_id"/><field name="leave_type_id" readonly="state != 'draft'"/><field name="category"/><field name="reason_type" invisible="category != 'exit_permission'" readonly="state != 'draft'"/><field name="reason_note" readonly="state != 'draft'"/><field name="employee_balance" invisible="category != 'paid_leave'"/></group>
+          <group string="Période"><field name="date_from" readonly="state != 'draft'"/><field name="date_to" readonly="state != 'draft'"/><field name="hour_from" invisible="category != 'exit_permission'" readonly="state != 'draft'"/><field name="hour_to" invisible="category != 'exit_permission'" readonly="state != 'draft'"/><field name="duration_hours" invisible="category != 'exit_permission'"/><field name="duration_days" invisible="category == 'exit_permission'"/><field name="requires_justification"/><field name="requires_hr_approval"/></group>
+        </group>
+        <group string="Détails spécifiques">
+          <field name="family_event_id" invisible="category != 'family_event'" readonly="state != 'draft'"/>
+          <field name="justification_ids" readonly="state != 'draft'"><tree editable="bottom"><field name="name"/><field name="file_name"/><field name="file" filename="file_name"/><field name="file_mimetype" readonly="1"/><field name="upload_date" readonly="1"/><field name="uploaded_by_id" readonly="1"/><button name="action_download" type="object" string="Télécharger" icon="fa-download" class="oe_link"/></tree></field>
+          <field name="justification_count"/><field name="hr_leave_id" readonly="1"/>
+          <field name="submit_date" readonly="1"/><field name="manager_approver_id" readonly="1"/><field name="manager_approval_date" readonly="1"/>
+          <field name="hr_approver_id" readonly="1"/><field name="hr_approval_date" readonly="1"/><field name="refused_by_id" readonly="1"/><field name="refused_level" readonly="1"/>
+          <field name="refuse_reason" readonly="1" invisible="state != 'refused'"/>
+        </group>
+      </sheet>
+      <chatter/>
+    </form></field>
+  </record>
+  <record id="view_absence_request_search" model="ir.ui.view">
+    <field name="name">insea.leave.request.search</field><field name="model">insea.leave.request</field>
+    <field name="arch" type="xml"><search string="Rechercher une demande"><field name="name"/><field name="employee_id"/><field name="leave_type_id"/>
+      <filter name="pending" string="En attente" domain="[('state','in',('submitted','hr_approval'))]"/><filter name="approved" string="Approuvées" domain="[('state','=','approved')]"/><filter name="mine" string="Mes demandes" domain="[('employee_id.user_id','=',uid)]"/>
+      <group expand="0" string="Regrouper par"><filter name="group_state" string="État" context="{'group_by':'state'}"/><filter name="group_employee" string="Employé" context="{'group_by':'employee_id'}"/><filter name="group_type" string="Type" context="{'group_by':'leave_type_id'}"/></group>
+    </search></field>
+  </record>
+  <record id="view_absence_request_calendar" model="ir.ui.view">
+    <field name="name">insea.leave.request.calendar</field><field name="model">insea.leave.request</field>
+    <field name="arch" type="xml"><calendar string="Calendrier des absences" date_start="date_from" date_stop="date_to" color="state" mode="month"><field name="name"/><field name="employee_id"/><field name="leave_type_id"/><field name="state"/></calendar></field>
+  </record>
+  <record id="view_absence_request_graph" model="ir.ui.view">
+    <field name="name">insea.leave.request.graph</field><field name="model">insea.leave.request</field>
+    <field name="arch" type="xml"><graph string="Durées par type" type="bar"><field name="leave_type_id"/><field name="duration_days" type="measure"/><field name="duration_hours" type="measure"/></graph></field>
+  </record>
+  <record id="action_absence_requests" model="ir.actions.act_window">
+    <field name="name">Demandes d'absence</field><field name="res_model">insea.leave.request</field><field name="view_mode">tree,form,calendar,graph</field><field name="search_view_id" ref="view_absence_request_search"/>
+  </record>
+  <record id="view_absence_refusal_wizard_form" model="ir.ui.view">
+    <field name="name">insea.leave.refuse.wizard.form</field><field name="model">insea.leave.refuse.wizard</field>
+    <field name="arch" type="xml"><form string="Motif du refus"><group><field name="request_id"/><field name="reason" placeholder="Expliquez le motif du refus..."/></group><footer><button name="action_confirm_refuse" type="object" string="Confirmer le refus" class="oe_highlight"/><button string="Annuler" special="cancel"/></footer></form></field>
+  </record>
+</odoo>

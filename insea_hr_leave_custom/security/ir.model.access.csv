@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_absence_employee,insea.absence.employee,model_insea_leave_request,group_insea_employee,1,1,1,0
+access_absence_manager,insea.absence.manager,model_insea_leave_request,group_insea_manager,1,1,1,0
+access_absence_hr,insea.absence.hr,model_insea_leave_request,group_insea_hr,1,1,1,0
+access_absence_admin,insea.absence.admin,model_insea_leave_request,base.group_system,1,1,1,1
+access_refusal_wizard_manager,insea.refusal.manager,model_insea_leave_refuse_wizard,group_insea_manager,1,1,1,1
+access_refusal_wizard_admin,insea.refusal.admin,model_insea_leave_refuse_wizard,base.group_system,1,1,1,1
+access_family_event_employee,insea.family.event.employee,model_insea_family_event,group_insea_employee,1,0,0,0
+access_family_event_admin,insea.family.event.admin,model_insea_family_event,base.group_system,1,1,1,1
+access_justification_employee,insea.justification.employee,model_insea_leave_justification,group_insea_employee,1,1,1,0
+access_justification_manager,insea.justification.manager,model_insea_leave_justification,group_insea_manager,1,0,0,0
+access_justification_hr,insea.justification.hr,model_insea_leave_justification,group_insea_hr,1,0,0,0
+access_justification_admin,insea.justification.admin,model_insea_leave_justification,base.group_system,1,1,1,1

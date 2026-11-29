@@ -1,0 +1,10 @@
+<odoo>
+  <menuitem id="menu_lambda_root" name="Absences Lambda" sequence="35" groups="insea_hr_leave_custom.group_insea_employee,insea_hr_leave_custom.group_insea_manager,insea_hr_leave_custom.group_insea_hr,base.group_system"/>
+  <menuitem id="menu_lambda_requests" name="Mes demandes" parent="menu_lambda_root" action="action_absence_requests" sequence="10" groups="insea_hr_leave_custom.group_insea_employee"/>
+  <menuitem id="menu_lambda_team" name="Équipe et validations" parent="menu_lambda_root" action="action_absence_requests" sequence="20" groups="insea_hr_leave_custom.group_insea_manager,insea_hr_leave_custom.group_insea_hr"/>
+  <menuitem id="menu_lambda_calendar" name="Calendrier" parent="menu_lambda_root" action="action_absence_requests" sequence="30" groups="insea_hr_leave_custom.group_insea_employee,insea_hr_leave_custom.group_insea_manager,insea_hr_leave_custom.group_insea_hr"/>
+  <menuitem id="menu_lambda_stats" name="Statistiques" parent="menu_lambda_root" action="action_absence_requests" sequence="40" groups="insea_hr_leave_custom.group_insea_hr"/>
+  <menuitem id="menu_lambda_config" name="Configuration" parent="menu_lambda_root" sequence="90" groups="base.group_system"/>
+  <menuitem id="menu_lambda_leave_types" name="Types de congés" parent="menu_lambda_config" action="hr_holidays.open_view_holiday_status" sequence="10" groups="base.group_system"/>
+  <menuitem id="menu_lambda_family_events" name="Événements familiaux" parent="menu_lambda_config" action="action_insea_family_event" sequence="20" groups="base.group_system"/>
+</odoo>
